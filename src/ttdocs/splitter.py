@@ -1,19 +1,15 @@
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+"""Split each PDF page into overlapping passages for search."""
+
 from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 from ttdocs import config
-from ttdocs.document_loader import load_document
+
 
 def split_documents(docs: list[Document]) -> list[Document]:
-    """Split documents into smaller overlapping chunks."""
+    """Keep some text across chunk boundaries so a search can find ideas that span them."""
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=config.CHUNK_SIZE,
         chunk_overlap=config.CHUNK_OVERLAP,
     )
     return splitter.split_documents(docs)
-
-
-if __name__ == "__main__":
-    docs = load_document()
-    chunks = split_documents(docs)
-    print("Pages:", len(docs))
-    print("Chunks:", len(chunks))

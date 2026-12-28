@@ -1,14 +1,10 @@
+"""Use the same Jina model to embed guide passages and search queries."""
+
 from langchain_community.embeddings import JinaEmbeddings
 
-from ttdocs import config  # importing config also runs load_dotenv()
+from ttdocs import config
 
 
 def get_embedding_model() -> JinaEmbeddings:
-    """Create the embedding model."""
+    """Create the Jina client that converts text into vectors FAISS can compare."""
     return JinaEmbeddings(model_name=config.EMBEDDING_MODEL_NAME)
-
-
-if __name__ == "__main__":
-    model = get_embedding_model()
-    vector = model.embed_query("What is a CUDA kernel?")
-    print("Dimensions:", len(vector))

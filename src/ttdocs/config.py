@@ -1,25 +1,19 @@
-import os 
+"""Shared settings for indexing the CUDA guide and answering questions."""
+
 from dotenv import load_dotenv
-from pathlib import Path
 
-
+# Jina and OpenRouter read their API keys from the environment when their clients start.
 load_dotenv()
 
-
-GROQ_API_KEY=os.getenv("GROQ_API_KEY")
-JINA_API_KEY=os.getenv("JINA_API_KEY")
-OPENROUTER_API_KEY=os.getenv("OPENROUTER_API_KEY")
-
-
 DATA_FILE_PATH = "Data/cuda-programming-guide.pdf"
-VECTOR_STORE_PATH = "Data/faiss_index"  
+VECTOR_STORE_PATH = "Data/faiss_index"
 
-EMBEDDING_MODEL_NAME="jina-code-embeddings-1.5b"
-LLM_MODEL_NAME="nvidia/nemotron-3.5-lightning:free"
+EMBEDDING_MODEL_NAME = "jina-code-embeddings-1.5b"
+LLM_MODEL_NAME = "nvidia/nemotron-3.5-lightning:free"
 
-CHUNK_SIZE=800
-CHUNK_OVERLAP=150
-
+# The splitter measures both values in characters.
+CHUNK_SIZE = 800
+CHUNK_OVERLAP = 150
 
 SYSTEM_PROMPT = """You are TTDocs, an assistant for the CUDA Programming Guide.
 Always use the search_docs tool before answering CUDA questions.

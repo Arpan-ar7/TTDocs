@@ -1,7 +1,10 @@
+"""Run the interactive TTDocs chat in a terminal."""
+
 from ttdocs.pipeline import TTDocsPipeline
 
 
-def main():
+def main() -> None:
+    """Start one pipeline and keep accepting questions until the user types exit."""
     print("Loading TTDocs...")
     pipeline = TTDocsPipeline()
     print("Ready! Ask about CUDA. Type 'exit' to stop.")

@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from ttdocs!")
+"""TTDocs answers questions about the CUDA Programming Guide."""
